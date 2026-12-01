@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3rd ENT-CU Congress | 9–10 กุมภาพันธ์ 2570</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b4cb0;--pink:#f4457a;--sky:#8ecbf5;--blue:#2f8fe0;--bg:#fff;--ink:#0a2a66;--soft:#eef7fe;--card:#fff;--line:#cfe3f5;--on-navy:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#5aa2f5;--pink:#ff6b9a;--bg:#081230;--ink:#e8f1ff;--soft:#0d1c44;--card:#0f2150;--line:#23407f;--on-navy:#081230}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Prompt,"Noto Sans Thai",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{position:relative;padding:40px 0 72px;overflow:hidden}
+.hero svg.art{position:absolute;right:-8%;top:0;height:100%;width:62%;min-width:420px;z-index:0;opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.logo{font-weight:800;font-size:clamp(84px,19vw,210px);line-height:.88;letter-spacing:-.03em;margin:0}
+.logo .a{color:var(--navy)}.logo .b{color:var(--pink)}
+.cong{font-weight:800;font-size:clamp(32px,6vw,60px);color:var(--navy);margin:14px 0 0;line-height:1.1}
+.cong sup{font-size:.5em;color:var(--pink)}
+.tag{font-size:clamp(22px,3.6vw,36px);color:var(--pink);margin:6px 0 0;font-weight:500}
+.sub{color:var(--navy);margin:0 0 22px;font-size:18px}
+.pts{list-style:none;padding:0;margin:0 0 28px;max-width:300px;font-weight:500}
+.pts li{padding-left:20px;position:relative;margin:4px 0}
+.pts li:before{content:"";position:absolute;left:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.date{font-weight:800;font-size:clamp(56px,10vw,100px);line-height:1;color:var(--pink);margin:0}
+.month{font-weight:800;font-size:clamp(22px,3.4vw,34px);color:var(--navy);margin:2px 0 4px}
+.venue{max-width:430px;margin:0 0 22px;border-top:2px solid var(--pink);padding-top:10px;color:var(--navy)}
+.btn{display:inline-block;font:600 17px Prompt,sans-serif;text-decoration:none;padding:13px 26px;border-radius:999px;border:2px solid var(--navy);color:var(--navy);margin:0 8px 10px 0;background:transparent;cursor:pointer}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{padding:56px 0}
+h2{font-weight:800;font-size:clamp(28px,4.5vw,42px);color:var(--navy);margin:0 0 8px;line-height:1.2}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{margin:0 0 28px;max-width:60ch}
+.band{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:28px 28px 28px 4px;padding:22px}
+.tile:nth-child(even){border-radius:28px 4px 28px 28px}
+.tile h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.tile p{margin:0 0 14px}
+.price{font-weight:800;font-size:44px;color:var(--pink);line-height:1}
+.tile .btn{margin:0;font-size:15px;padding:10px 20px}
+.tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.tab{font:600 17px Prompt,sans-serif;padding:11px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.tab[aria-selected=true]{background:var(--navy);color:var(--on-navy)}
+.blk{background:var(--card);border-left:8px solid var(--blue);border-radius:6px 24px 24px 6px;padding:18px 20px;margin-bottom:16px}
+.blk:nth-child(3n+2){border-color:var(--pink)}.blk:nth-child(3n){border-color:var(--navy)}
+.blk h3{margin:0;font-size:20px;color:var(--navy);line-height:1.35}
+.blk .when{color:var(--pink);font-weight:600;font-size:15px;margin:0 0 4px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{margin-top:10px}
+.row b{color:var(--navy);font-weight:600;white-space:nowrap}
+.row small{display:block;color:inherit;opacity:.8;font-size:14px}
+.pause{margin:0 0 16px;padding:10px 20px;border-radius:999px;background:var(--soft);color:var(--navy);font-weight:500;text-align:center}
+.room{font-weight:800;color:var(--pink);margin:12px 0 0;font-size:18px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.hero svg.art{opacity:.35;width:100%;right:-30%}}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.contact div{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px 20px}
+.contact b{display:block;color:var(--navy)}
+footer{background:var(--navy);color:var(--on-navy);padding:28px 0;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="art" viewBox="0 0 400 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<path d="M400 40C300 60 250 140 260 260C270 360 330 400 400 420Z" fill="#f4457a"/>
+<path d="M390 90C290 90 190 150 200 270C210 380 290 430 390 450Z" fill="#8ecbf5"/>
+<path d="M390 140C320 140 240 190 250 280C258 360 320 400 390 410Z" fill="#2f8fe0"/>
+<path d="M390 190C340 190 290 220 295 280C300 330 340 350 390 355Z" fill="#f4457a"/>
+<path d="M390 240C360 240 335 260 338 290C341 315 365 325 390 325Z" fill="#8ecbf5"/>
+<path d="M0 520C120 440 200 470 260 520C300 555 360 570 400 560V600H0Z" fill="#8ecbf5" opacity=".6"/>
+</svg>
+<div class="wrap">
+<h1 class="logo"><span class="a">ENT</span><span class="b">CU</span></h1>
+<p class="cong"><sup>3rd</sup> CONGRESS</p>
+<p class="tag">Clinical Practice Reimagined</p>
+<p class="sub">(guideline, recommendation)</p>
+<ul class="pts"><li>Clinical guideline updates</li><li>Evidence-based recommendations</li><li>Practical clinical applications</li><li>Expert discussions</li></ul>
+<p class="date">9–10</p>
+<p class="month">กุมภาพันธ์ 2570</p>
+<p class="venue">อาคารภูมิสิริมังคลานุสรณ์ ชั้น 12<br>โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย</p>
+<a class="btn main" href="https://ereceipt.ofas.chula.ac.th/detail/vhGE5z3chizPsgRa3MxWa-zUnvwCypDemXFdAIp3DMA" target="_blank" rel="noopener">ลงทะเบียนเข้าร่วมงาน</a>
+<a class="btn" href="#program">ดูกำหนดการ</a>
+</div>
+</header>
+
+<section class="band" id="register"><div class="wrap">
+<h2>ลงทะเบียนและเอกสาร<em>สำหรับผู้เข้าร่วม</em></h2>
+<p class="lead">ลงทะเบียนออนไลน์ แล้วดาวน์โหลดกำหนดการและหนังสือเข้าร่วมงานได้ที่นี่</p>
+<div class="grid">
+<div class="tile"><h3>ค่าลงทะเบียน</h3><div class="price">3,000 บาท</div><p>ชำระผ่านระบบรับชำระเงินของจุฬาลงกรณ์มหาวิทยาลัย</p><a class="btn main" href="https://ereceipt.ofas.chula.ac.th/detail/vhGE5z3chizPsgRa3MxWa-zUnvwCypDemXFdAIp3DMA" target="_blank" rel="noopener">ลงทะเบียนเลย</a></div>
+<div class="tile"><h3>กำหนดการ (PDF)</h3><p>ดาวน์โหลดกำหนดการฉบับเต็มของทั้ง 2 วัน</p><a class="btn" href="https://drive.google.com/file/d/1cOT5IB4zTpl8_QBDYo5wk3lj1ftGWEqW/view?usp=sharing" target="_blank" rel="noopener">ดาวน์โหลดกำหนดการ</a></div>
+<div class="tile"><h3>หนังสือเข้าร่วมงาน</h3><p>ไม่นับเป็นวันลา ใช้ยื่นต่อต้นสังกัดได้</p><a class="btn" href="https://drive.google.com/file/d/19dWoMBeACOXoKIRdtzubCX6veLbvTYK1/view?usp=drive_link" target="_blank" rel="noopener">ดาวน์โหลดหนังสือ</a></div>
+<div class="tile"><h3>บริษัทที่ต้องการออกบูธ</h3><p>ดูรายละเอียดและสมัครออกบูธได้ที่หน้าเฉพาะ</p><a class="btn" href="https://entmdcu.github.io/ENTCU-Congress/" target="_blank" rel="noopener">ข้อมูลการออกบูธ</a></div>
+</div>
+</div></section>
+
+<section id="program"><div class="wrap">
+<h2>กำหนดการ<em>ประชุมวิชาการ</em></h2>
+<p class="lead">แต่ละหัวข้อใช้เวลา 80 นาที ผู้บรรยายที่ยังไม่ยืนยันจะแสดงว่า “รอประกาศ”</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="sched">วันที่ 1 · 9 ก.พ. 2570</button>
+<button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="sched">วันที่ 2 · 10 ก.พ. 2570</button>
+</div>
+<div id="sched" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+<h2>ติดต่อสอบถาม</h2>
+<p class="lead">หากพบปัญหาในการลงทะเบียนหรือต้องการข้อมูลเพิ่มเติม กรุณาติดต่อ</p>
+<div class="contact">
+<div><b>คุณรุ่งรัตน์</b><a href="tel:022564000,61725">02-256-4000 ต่อ 61725</a></div>
+<div><b>คุณเกศแก้ว</b><a href="tel:022564000,61724">02-256-4000 ต่อ 61724</a></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">3rd ENT-CU Congress · ภาควิชาโสต ศอ นาสิกวิทยา คณะแพทยศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</div></footer>
+
+<script>
+var T="รอประกาศ";
+var D={
+1:[
+{p:"8:00–8:15",h:"Registration"},
+{p:"8:00–8:30",h:"Opening Ceremony"},
+{w:"8:30–9:50",h:"Otology: Persistent Dizziness in Clinical Practice",r:[["8:30–9:00","Approach to Dizziness and Disequilibrium",T],["9:00–9:25","Persistent Dizziness in Clinical Practice",T],["9:25–9:50","Vestibular migraine",T]]},
+{p:"พัก 40 นาที"},
+{w:"10:30–11:50",h:"Head and Neck: Parathyroid Disorders in Daily Practice",r:[["10:30–11:00","How to preserve parathyroid in thyroid Sx",T],["11:00–11:25","How to do: PHP (primary)",T],["11:25–11:50","How to do: SHP (secondary)",T]]},
+{p:"12:00–12:50 · Lunch Symposium I"},
+{w:"13:00–14:20",h:"Larynx: Recurrent Respiratory Papillomatosis",r:[["13:00–13:30","Updated guideline: Management of Adults With RRP","อ.พญ.พีรดา อารีนิจ"],["13:30–13:50","TNFL blue laser","ผศ.(พิเศษ).พญ.ภัทร์นฤน มหัธนสกุล"],["13:50–14:20","Case presentation and discussion","ผศ.พญ.เปรมสุดา สมบุญธรรม, อ.พญ.พีรดา อารีนิจ"]]},
+{p:"พัก 30 นาที"},
+{w:"14:50–16:10",h:"Facial Plastic: Facelift Techniques in Practice",r:[["14:50–15:10","Anatomy and procedure review","ผศ.พญ.ประภิศพันธุ์ เจริญลักษณ์"],["15:10–15:40","Endoscopic face lift: technique and case presentation","ผศ.นพ.กฤษฎา โกวิทวิบูล"],["15:40–16:10","Deep plane face lift: technique and case presentation","รศ.นพ.ถนอม บรรณประเสริฐ"]]},
+{p:"17:00 เป็นต้นไป · ENT-CU Alumni"}],
+2:[
+{p:"8:00–8:30",h:"Registration"},
+{w:"8:30–9:50",h:"Rhinology: Managing Surgical Complications: Prevention, Recognition, and Rescue",r:[["8:30–8:50","Common surgical complication","ศ.พญ.สุพินดา ชูสกุล"],["8:50–9:10","Epistaxis and field management","รศ.นพ.เจษฎา กาญจนอัมพร"],["9:10–9:30","Orbital complication","อ.นพ.เปรม หวังเจริญ"],["9:30–9:50","Septal perforation","ผศ.นพ.ดร.ขจร เสรีศิริขจร"]]},
+{p:"พัก 40 นาที"},
+{w:"10:30–11:50",h:"Sleep: Obstructive Sleep Apnea",r:[["10:30–10:50","Diagnostic tool: is it evolving?","อ.พญ.อวิกา เมฆศุกรีย์"],["10:50–11:20","Surgical management of OSA","ผศ.(พิเศษ).พญ.นทมณฑ์ ชรากร"],["11:20–11:50","CPAP and beyond","อ.พญ.บุษราคัม ชัยทัศนีย์"]]},
+{p:"12:00–12:50 · Lunch Symposium II"},
+{w:"13:15–15:00",h:"ภาคบ่าย แยก 2 ห้อง",rooms:[["Room I",[["13:15–13:45","ENT-CU TED talk I",T],["13:45–14:15","ENT-CU TED talk II",T],["14:15–15:00","ENT-CU TED talk III",T]]],["Room II",[["13:15–13:45","Introduction to ENT training","อ.นพ.เปรม หวังเจริญ, ผศ.นพ.วรวรรธน์ ระหว่างบ้าน"],["13:45–14:15","Resident/fellow experience",T],["14:15–15:00","Graduated experience",T]]]]}]
+};
+function rows(r){return r.map(function(x){return '<div class="row"><b>'+x[0]+'</b><div>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</div></div>'}).join('')}
+function show(d){
+var el=document.getElementById('sched');
+el.innerHTML=D[d].map(function(b){
+if(b.h&&!b.w&&b.p)return '<div class="blk"><p class="when">'+b.p+' น.</p><h3>'+b.h+'</h3></div>';
+if(b.h)return '<div class="blk"><p class="when">'+b.w+' น.</p><h3>'+b.h+'</h3>'+(b.rooms?b.rooms.map(function(x){return '<p class="room">'+x[0]+'</p>'+rows(x[1])}).join(''):rows(b.r))+'</div>';
+return '<p class="pause">'+b.p+'</p>'}).join('');
+document.getElementById('t1').setAttribute('aria-selected',d==1);
+document.getElementById('t2').setAttribute('aria-selected',d==2);
+}
+document.getElementById('t1').onclick=function(){show(1)};
+document.getElementById('t2').onclick=function(){show(2)};
+show(1);
+</script>
+</body>
+</html>
