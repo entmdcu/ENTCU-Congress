@@ -461,5 +461,117 @@
 
         </div>
     </div>
+    /**
+ * payment-addon.js — ส่วนเสริมหน้า "แจ้งหลักฐานการโอนเงิน/เช็ค" ของหน้าจองบูธเดิม
+ * วิธีใช้: เพิ่มบรรทัดนี้ก่อน </body> ของหน้าเดิม
+ *   <script src="payment-addon.js"></script>
+ * สิ่งที่เพิ่ม: 1) คำนำหน้า cg69- / sp.con69- ให้กรอกเฉพาะเลข
+ *             2) เลือกชำระ ค่าบูธ + ค่าลงทะเบียนแพทย์ / เฉพาะแพทย์ / เฉพาะบูธ ในหน้าเดียว
+ */
+(function () {
+  const $ = id => document.getElementById(id);
+  const post = d => fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(r => r.json());
+  const baht = n => Number(n).toLocaleString() + ' บาท';
+  let pay = { booth: 0, doctor: 0, count: 0 };
+
+  // 1) ช่องเลขที่ใบจอง: เลือกคำนำหน้า + กรอกเฉพาะเลข
+  const inp = $('searchBookingId');
+  inp.placeholder = 'กรอกเฉพาะเลข เช่น 01'; inp.inputMode = 'numeric';
+  const sel = document.createElement('select');
+  sel.id = 'bkPrefix'; sel.className = 'border border-gray-300 rounded-lg p-3 text-lg bg-white';
+  sel.innerHTML = '<option value="cg69-">cg69-</option><option value="sp.con69-">sp.con69-</option>';
+  inp.parentNode.insertBefore(sel, inp);
+  const hint = document.createElement('p');
+  hint.className = 'text-sm text-gray-500 -mt-5 mb-6';
+  hint.textContent = 'เลือก cg69- สำหรับผู้จองบูธ หรือ sp.con69- สำหรับผู้ลงทะเบียนแพทย์อย่างเดียว แล้วกรอกเฉพาะตัวเลข';
+  inp.parentNode.after(hint);
+
+  // 2) กล่องเลือกรายการที่ชำระ (แทรกบนสุดของฟอร์มแจ้งชำระ)
+  const box = document.createElement('div');
+  box.className = 'bg-pink-50 border-l-4 border-chula p-5 rounded-r-lg';
+  box.innerHTML = `<label class="block text-sm font-bold text-gray-800 mb-3">รายการที่ท่านประสงค์แจ้งชำระเงิน <span class="text-red-500">*</span></label>
+    <div id="scopeOpts" class="space-y-3"></div>
+    <div class="mt-4 pt-3 border-t border-pink-200 flex justify-between items-center"><span class="font-bold">ยอดที่ต้องชำระ</span><span id="scopeTotal" class="text-2xl font-bold text-chula-dark">0 บาท</span></div>
+    <p class="text-xs text-gray-600 mt-2">ค่าลงทะเบียนแพทย์ชำระเข้าบัญชี “มูลนิธิคณะแพทยศาสตร์ จุฬาลงกรณ์” เช่นเดียวกับค่าบูธ โอนหรือจ่ายเช็คครั้งเดียวและแนบหลักฐานฉบับเดียวได้</p>`;
+  document.querySelector('#uploadSection form').prepend(box);
+
+  function amountOf(scope) { return scope === 'both' ? pay.booth + pay.doctor : scope === 'doctor' ? pay.doctor : pay.booth; }
+  function updateTotal() {
+    const c = document.querySelector('input[name="payScope"]:checked');
+    $('scopeTotal').textContent = baht(c ? amountOf(c.value) : 0);
+  }
+  function renderScope() {
+    const opts = [
+      ['both', 'ชำระรวม ค่าบูธ + ค่าลงทะเบียนแพทย์', pay.booth > 0 && pay.doctor > 0],
+      ['doctor', `ชำระเฉพาะค่าลงทะเบียนแพทย์ (${pay.count} ท่าน)`, pay.doctor > 0],
+      ['booth', 'ชำระเฉพาะค่าบูธ', pay.booth > 0]
+    ];
+    const first = opts.find(o => o[2]);
+    $('scopeOpts').innerHTML = opts.map(o => `<label class="flex items-center justify-between gap-3 ${o[2] ? 'cursor-pointer' : 'opacity-40'}">
+      <span class="flex items-center gap-3"><input type="radio" name="payScope" value="${o[0]}" ${o[2] ? '' : 'disabled'} ${first && first[0] === o[0] ? 'checked' : ''} class="w-4 h-4"><span class="font-medium">${o[1]}</span></span>
+      <span class="font-bold whitespace-nowrap">${o[2] ? baht(amountOf(o[0])) : '-'}</span></label>`).join('') +
+      (pay.doctor === 0 ? '<p class="text-sm text-gray-600">ยังไม่พบรายชื่อแพทย์ภายใต้เลขที่นี้ หากต้องการลงทะเบียนแพทย์ <a class="underline text-chula-dark font-semibold" href="doctor-register.html">คลิกที่นี่</a> แล้วกลับมาแจ้งชำระเงินอีกครั้ง</p>' : '') +
+      (pay.booth === 0 && pay.doctor > 0 ? '<p class="text-sm text-gray-600">เลขที่นี้ไม่มีรายการค่าบูธ</p>' : '');
+    $('scopeOpts').querySelectorAll('input').forEach(i => i.onchange = updateTotal);
+    updateTotal();
+  }
+
+  // 3) ค้นหาใบจอง: cg69- ใช้ระบบเดิม / sp.con69- ใช้ระบบลงทะเบียนแพทย์
+  window.searchBooking = async function () {
+    const n = $('searchBookingId').value.trim().replace(/^.*-/, '');
+    if (!n) return Swal.fire('แจ้งเตือน', 'กรุณาระบุเลขที่ใบจอง', 'warning');
+    const id = $('bkPrefix').value + (/^\d+$/.test(n) ? n.padStart(2, '0') : n);
+    const isSp = id.indexOf('sp.') === 0;
+    const btn = $('btn-search'); btn.innerHTML = 'ค้นหา...'; btn.disabled = true;
+    try {
+      const r = await post({ action: isSp ? 'doctorLookup' : 'searchBooking', bookingNumber: id });
+      if (!r.success) {
+        $('confirmCompanyInfo').classList.add('hidden');
+        Swal.fire('ไม่พบข้อมูล', r.message, 'error');
+      } else {
+        let summary = { amount: 0, count: 0 };
+        try { const s = await post({ action: 'doctorSummary', bookingNumber: id }); if (s.success) summary = s; } catch (e) {}
+        pay = { booth: isSp ? 0 : Number(r.total) || 0, doctor: summary.amount, count: summary.count };
+        $('dispBookingNo').innerText = id;
+        $('dispCompany').innerText = isSp ? r.company.name : r.company;
+        $('dispName').innerText = isSp ? '-' : r.name;
+        $('dispTotal').innerText = (pay.booth ? 'ค่าบูธ ' + baht(pay.booth) : '') + (pay.booth && pay.doctor ? ' + ' : '') + (pay.doctor ? 'ค่าลงทะเบียนแพทย์ ' + baht(pay.doctor) + ` (${pay.count} ท่าน)` : '') || '-';
+        renderScope();
+        $('confirmCompanyInfo').classList.remove('hidden');
+      }
+    } catch (e) { Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อไม่ได้', 'error'); }
+    btn.innerHTML = 'ค้นหาข้อมูล'; btn.disabled = false;
+  };
+
+  // 4) ส่งหลักฐานการชำระ พร้อมระบุรายการที่ชำระ
+  window.submitUpload = async function (ev) {
+    ev.preventDefault();
+    const sc = document.querySelector('input[name="payScope"]:checked');
+    if (!sc) return Swal.fire('แจ้งเตือน', 'กรุณาเลือกรายการที่ประสงค์แจ้งชำระเงิน', 'warning');
+    const btn = $('upload-btn'); btn.innerHTML = 'กำลังอัปโหลด...'; btn.disabled = true;
+    const file = $('slipFile').files[0];
+    const method = document.querySelector('input[name="actualPaymentMethod"]:checked').value;
+    const id = $('dispBookingNo').innerText;
+    try {
+      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
+      const base = {
+        bookingNumber: id, deliveryMethod: $('deliveryMethod').value, deliveryEmail: $('deliveryEmail').value,
+        actualPaymentMethod: method, chequeBank: $('upChequeBank').value, chequeBranch: $('upChequeBranch').value,
+        chequeNo: $('upChequeNo').value, chequeDate: $('upChequeDate').value,
+        fileName: file.name, mimeType: file.type, fileBase64: b64
+      };
+      const scope = { paymentScope: sc.value, paymentAmount: amountOf(sc.value) };
+      let r;
+      if (id.indexOf('sp.') === 0) r = await post({ ...base, ...scope, action: 'uploadDoctorSlip' });
+      else {
+        r = await post({ ...base, action: 'uploadSlip' });
+        if (r.success) { try { await post({ ...scope, action: 'recordPayment', bookingNumber: id, paymentMethod: method }); } catch (e) {} }
+      }
+      if (r.success) Swal.fire('สำเร็จ!', 'อัปโหลดหลักฐานเรียบร้อย ระบบได้ส่งอีเมลยืนยันให้ท่านแล้ว', 'success').then(() => location.reload());
+      else Swal.fire('ไม่สำเร็จ', r.message, 'error');
+    } catch (e) { Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้', 'error'); }
+    btn.innerHTML = 'ยืนยันการแจ้งชำระเงิน'; btn.disabled = false;
+  };
+})();
 </body>
 </html>
