@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ลงทะเบียนแพทย์ภายใต้การสนับสนุนของบริษัท - 3rd ENT CU Congress</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: { chula: { DEFAULT: '#D685A9', dark: '#b56d8e', light: '#fdf2f8' } }, fontFamily: { sans: ['Prompt', 'sans-serif'] } } } }
+</script>
+<style type="text/tailwindcss">
+@layer components {
+  .inp { @apply w-full border border-gray-300 rounded-lg p-3 text-base bg-white focus:ring-2 focus:ring-chula focus:outline-none read-only:bg-gray-100 read-only:text-gray-600 }
+  .lbl { @apply block text-base font-medium mb-1 }
+  .card { @apply bg-white rounded-xl shadow-md p-6 md:p-8 mb-6 }
+  .h2 { @apply text-xl font-bold text-gray-700 mb-5 pb-2 border-b-2 border-gray-100 }
+}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 text-base md:text-lg leading-relaxed">
+<div class="max-w-4xl mx-auto px-4 py-10">
+
+  <div class="text-center mb-8 space-y-2">
+    <h1 class="text-2xl md:text-3xl font-bold text-chula-dark">แบบแสดงความจำนงลงทะเบียนแพทย์เข้าร่วมประชุม</h1>
+    <h2 class="text-lg md:text-xl font-bold">ภายใต้การสนับสนุนของบริษัท · the 3rd ENT CU Congress “Clinical practice Reimagined”</h2>
+    <p class="text-gray-600">วันที่ 9-10 กุมภาพันธ์ 2570 ณ ชั้น 12 อาคารภูมิสิริ โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย</p>
+    <p><a href="index.html" class="text-chula-dark underline text-base">← กลับไปหน้าจองบูธและแจ้งชำระเงิน</a></p>
+  </div>
+
+  <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg mb-6 text-blue-900 space-y-1">
+    <p class="font-bold">ข้อมูลสำคัญ</p>
+    <p>• ค่าลงทะเบียนท่านละ <b>3,000 บาท</b> บริษัทสามารถลงทะเบียนให้แพทย์ได้หลายท่าน</p>
+    <p>• ท่านแก้ไขรายชื่อได้จนถึงวันที่ <b>29 มกราคม 2570</b> โดยระบุเลขที่ใบจองเดิมอีกครั้ง</p>
+    <p>• การแจ้งชำระเงินทำพร้อมกับค่าบูธได้ในวันเดียวกัน ที่หน้า “แจ้งหลักฐานการโอนเงิน/เช็ค” ค่าลงทะเบียนชำระเข้า “มูลนิธิคณะแพทยศาสตร์ จุฬาลงกรณ์”</p>
+  </div>
+
+  <!-- ขั้นตอนที่ 1 -->
+  <div class="card">
+    <h2 class="h2">ขั้นตอนที่ 1 ระบุเลขที่ใบจอง</h2>
+    <p class="text-gray-600 mb-4 text-base">เลือกขึ้นต้น <b>cg69-</b> หากบริษัทจองบูธแล้ว หรือ <b>sp.con69-</b> หากเคยลงทะเบียนแพทย์อย่างเดียวและได้รับเลขแล้ว จากนั้นกรอกเฉพาะตัวเลข</p>
+    <div class="flex flex-col md:flex-row gap-3">
+      <select id="bkPrefix" class="inp md:w-48"><option value="cg69-">cg69-</option><option value="sp.con69-">sp.con69-</option></select>
+      <input id="bkNum" inputmode="numeric" placeholder="เลข 2 หลัก เช่น 01" class="inp flex-1 text-lg">
+      <button type="button" id="btnFind" onclick="lookup()" class="bg-blue-600 text-white font-bold px-8 py-3 rounded-lg hover:bg-blue-700 transition">ตรวจสอบข้อมูล</button>
+    </div>
+    <p class="mt-5 text-base text-gray-600">บริษัทที่ยังไม่มีเลขที่ใบจอง (ไม่ได้จองบูธ) และต้องการลงทะเบียนแพทย์อย่างเดียว
+      <button type="button" onclick="newCompany()" class="text-chula-dark font-semibold underline">คลิกเพื่อกรอกข้อมูลบริษัทใหม่</button>
+      ระบบจะออกเลขที่ sp.con69-XX ให้</p>
+  </div>
+
+  <form id="mainForm" class="hidden" onsubmit="save(event)">
+    <div id="refBanner" class="hidden bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg mb-6 text-green-900"></div>
+    <div id="lockBanner" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg mb-6 text-red-800 font-medium">ปิดรับการลงทะเบียนและการแก้ไขแล้ว (หมดเขตวันที่ 29 มกราคม 2570) หากต้องการแก้ไขกรุณาติดต่อเจ้าหน้าที่</div>
+
+    <!-- ขั้นตอนที่ 2 -->
+    <div class="card">
+      <h2 class="h2">ขั้นตอนที่ 2 ข้อมูลบริษัท</h2>
+      <p id="companyNote" class="text-base text-gray-600 mb-4"></p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div><label class="lbl">ชื่อบริษัท <span class="text-red-500">*</span></label><input id="c_name" class="inp"></div>
+        <div><label class="lbl">เลขประจำตัวผู้เสียภาษีอากร <span class="text-red-500">*</span></label><input id="c_tax" class="inp"></div>
+        <div class="md:col-span-2"><label class="lbl">ที่อยู่บริษัท <span class="text-red-500">*</span></label><textarea id="c_addr" rows="2" class="inp"></textarea></div>
+        <div><label class="lbl">โทรศัพท์ <span class="text-red-500">*</span></label><input id="c_phone" type="tel" class="inp"></div>
+        <div><label class="lbl">อีเมล <span class="text-red-500">*</span></label><input id="c_email" type="email" class="inp"></div>
+      </div>
+    </div>
+
+    <!-- ขั้นตอนที่ 3 -->
+    <div class="card">
+      <h2 class="h2">ขั้นตอนที่ 3 การออกใบเสร็จค่าลงทะเบียน</h2>
+      <p class="mb-3">ท่านประสงค์ให้ออกใบเสร็จค่าลงทะเบียนแพทย์ในนามใด <span class="text-red-500">*</span></p>
+      <div class="space-y-3">
+        <label class="flex items-center gap-3 cursor-pointer"><input type="radio" name="receipt" value="company" checked onchange="applyReceipt()" class="w-5 h-5"><span>ในนามบริษัท</span></label>
+        <label class="flex items-center gap-3 cursor-pointer"><input type="radio" name="receipt" value="individual" onchange="applyReceipt()" class="w-5 h-5"><span>ในนามบุคคลผู้ลงทะเบียน (ต้องกรอกเลขประจำตัวผู้เสียภาษีและที่อยู่ของแพทย์แต่ละท่าน)</span></label>
+      </div>
+    </div>
+
+    <!-- ขั้นตอนที่ 4 -->
+    <div class="card">
+      <h2 class="h2">ขั้นตอนที่ 4 รายชื่อแพทย์ผู้เข้าร่วมประชุม</h2>
+      <div id="docList"></div>
+      <button type="button" id="btnAdd" onclick="addDoctor()" class="w-full border-2 border-dashed border-chula text-chula-dark font-bold py-3 rounded-xl hover:bg-chula-light transition">＋ เพิ่มผู้เข้าร่วม</button>
+      <div class="bg-pink-50 border border-pink-100 rounded-xl p-5 mt-6 flex flex-col md:flex-row md:justify-between md:items-center gap-1">
+        <span class="font-bold text-gray-700">ผู้เข้าร่วม <span id="sumCount">0</span> ท่าน × 3,000 บาท</span>
+        <span class="text-3xl font-bold text-chula-dark"><span id="sumTotal">0</span> บาท</span>
+      </div>
+    </div>
+
+    <button type="submit" id="btnSave" class="w-full bg-chula text-white font-bold text-lg py-4 rounded-xl hover:bg-chula-dark transition shadow-lg">ยืนยันการแสดงความจำนง</button>
+    <p class="text-center text-sm text-gray-500 mt-3">ติดต่อสอบถาม: คุณเกศแก้ว 02-2564000 ต่อ 61724 · คุณรุ่งรัตน์ 02-2564000 ต่อ 61725 · entcu.congress@gmail.com</p>
+  </form>
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxfc7596Z_Vi30fPTlSuH9hS7jlrih1hhHPJ4qVq-AlInXYD2d9R8SmmVAeCtaTfggl/exec';
+const FEE = 3000;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const api = d => fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(r => r.json());
+let state = { ref: '', locked: false };
+const isInd = () => document.querySelector('input[name="receipt"]:checked').value === 'individual';
+
+function setCompany(c, lock) {
+  $('c_name').value = c.name || ''; $('c_tax').value = c.taxId || ''; $('c_addr').value = c.address || '';
+  $('c_phone').value = c.phone || ''; $('c_email').value = c.email || '';
+  ['c_name', 'c_tax', 'c_addr', 'c_phone', 'c_email'].forEach(i => $(i).readOnly = lock);
+  $('companyNote').textContent = lock ? 'ข้อมูลนี้ดึงจากระบบตามเลขที่ใบจอง หากต้องแก้ไขกรุณาติดต่อเจ้าหน้าที่' : 'กรุณากรอกข้อมูลบริษัทให้ครบถ้วน ระบบจะออกเลขที่ sp.con69-XX ให้หลังบันทึก';
+}
+function showForm(doctors, receipt) {
+  $('mainForm').classList.remove('hidden');
+  document.querySelector(`input[name="receipt"][value="${receipt || 'company'}"]`).checked = true;
+  $('docList').innerHTML = '';
+  (doctors && doctors.length ? doctors : [{}]).forEach(addDoctor);
+  applyReceipt();
+}
+function setRef(ref) {
+  state.ref = ref;
+  const b = $('refBanner');
+  b.classList.toggle('hidden', !ref);
+  b.innerHTML = ref ? `เลขที่ใบจอง/อ้างอิงของท่าน: <b class="text-xl">${esc(ref)}</b> · กรุณาจดจำไว้ เพื่อใช้แก้ไขรายชื่อและแจ้งชำระเงิน` : '';
+}
+function unlock() {
+  state.locked = false; $('lockBanner').classList.add('hidden');
+  $('mainForm').querySelectorAll('input,select,textarea').forEach(e => e.disabled = false);
+  ['btnAdd', 'btnSave'].forEach(i => $(i).classList.remove('hidden'));
+}
+function lockAll() {
+  state.locked = true; $('lockBanner').classList.remove('hidden');
+  $('mainForm').querySelectorAll('input,select,textarea').forEach(e => e.disabled = true);
+  ['btnAdd', 'btnSave'].forEach(i => $(i).classList.add('hidden'));
+  document.querySelectorAll('.rm').forEach(e => e.classList.add('hidden'));
+}
+
+async function lookup() {
+  const n = $('bkNum').value.trim();
+  if (!n) return Swal.fire('แจ้งเตือน', 'กรุณาระบุเลขที่ใบจอง', 'warning');
+  const ref = $('bkPrefix').value + (/^\d+$/.test(n) ? n.padStart(2, '0') : n);
+  const btn = $('btnFind'); btn.disabled = true; btn.textContent = 'กำลังค้นหา...';
+  try {
+    const r = await api({ action: 'doctorLookup', bookingNumber: ref });
+    if (!r.success) { Swal.fire('ไม่พบข้อมูล', r.message, 'error'); }
+    else {
+      unlock();
+      setRef(ref); setCompany(r.company, true); showForm(r.doctors, r.receiptType);
+      $('btnSave').textContent = r.doctors.length ? 'บันทึกการแก้ไข' : 'ยืนยันการแสดงความจำนง';
+      if (r.locked) lockAll();
+      $('mainForm').scrollIntoView({ behavior: 'smooth' });
+    }
+  } catch (e) { Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง', 'error'); }
+  btn.disabled = false; btn.textContent = 'ตรวจสอบข้อมูล';
+}
+function newCompany() {
+  unlock();
+  setRef(''); setCompany({}, false); showForm([], 'company');
+  $('btnSave').textContent = 'ยืนยันการแสดงความจำนง';
+  $('mainForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function applyReceipt() { document.querySelectorAll('.indiv').forEach(e => e.classList.toggle('hidden', !isInd())); }
+function refresh() {
+  const docs = document.querySelectorAll('.doc'), n = docs.length;
+  docs.forEach((e, i) => { e.querySelector('.doc-title').textContent = 'ผู้เข้าร่วมท่านที่ ' + (i + 1); e.querySelector('.rm').classList.toggle('hidden', n === 1 || state.locked); });
+  $('sumCount').textContent = n; $('sumTotal').textContent = (n * FEE).toLocaleString();
+}
+function addDoctor(p) {
+  p = p || {};
+  const v = k => esc(p[k]);
+  const f = (k, label, cls, req, type) => `<div class="${cls}"><label class="lbl">${label}${req ? ' <span class="text-red-500">*</span>' : ''}</label><input data-k="${k}" type="${type || 'text'}" value="${v(k)}" class="inp"></div>`;
+  const d = document.createElement('div');
+  d.className = 'doc border border-gray-200 rounded-xl p-5 mb-4 bg-gray-50';
+  d.innerHTML = `<div class="flex justify-between items-center mb-4"><h3 class="font-bold text-chula-dark doc-title"></h3><button type="button" class="rm text-red-600 font-medium hover:underline">ลบรายชื่อนี้</button></div>
+  <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+    <div class="md:col-span-1"><label class="lbl">คำนำหน้า <span class="text-red-500">*</span></label><select data-k="prefix" class="inp">${['นาย', 'นาง', 'นางสาว'].map(o => `<option${p.prefix === o ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
+    ${f('first', 'ชื่อ', 'md:col-span-2', 1)}${f('last', 'นามสกุล', 'md:col-span-3', 1)}
+    ${f('email', 'อีเมล', 'md:col-span-3', 1, 'email')}${f('phone', 'เบอร์โทรศัพท์', 'md:col-span-3', 1, 'tel')}
+  </div>
+  <div class="indiv hidden mt-5 pt-4 border-t border-gray-200">
+    <p class="font-medium text-gray-700 mb-3">ข้อมูลสำหรับออกใบเสร็จในนามบุคคล</p>
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+      ${f('taxId', 'เลขประจำตัวผู้เสียภาษี', 'md:col-span-3', 1)}${f('address', 'ที่อยู่ (เลขที่ หมู่ ซอย ถนน)', 'md:col-span-6', 1)}
+      ${f('subdistrict', 'แขวง/ตำบล', 'md:col-span-2', 1)}${f('district', 'เขต/อำเภอ', 'md:col-span-2', 1)}${f('province', 'จังหวัด', 'md:col-span-2', 1)}
+      ${f('postcode', 'รหัสไปรษณีย์', 'md:col-span-2', 1)}
+    </div>
+  </div>`;
+  $('docList').appendChild(d);
+  d.querySelector('.rm').onclick = () => { d.remove(); refresh(); };
+  d.classList.add('doc'); applyReceipt(); refresh();
+}
+
+async function save(e) {
+  e.preventDefault();
+  if (state.locked) return;
+  const ind = isInd();
+  const docs = [...document.querySelectorAll('.doc')].map(el => { const o = {}; el.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value.trim()); return o; });
+  const need = ['first', 'last', 'email', 'phone'].concat(ind ? ['taxId', 'address', 'subdistrict', 'district', 'province', 'postcode'] : []);
+  for (let i = 0; i < docs.length; i++) for (const k of need) if (!docs[i][k]) return Swal.fire('ข้อมูลไม่ครบถ้วน', `กรุณากรอกข้อมูลผู้เข้าร่วมท่านที่ ${i + 1} ให้ครบถ้วน`, 'warning');
+  const company = { name: $('c_name').value.trim(), taxId: $('c_tax').value.trim(), address: $('c_addr').value.trim(), phone: $('c_phone').value.trim(), email: $('c_email').value.trim() };
+  if (!state.ref && Object.values(company).some(x => !x)) return Swal.fire('ข้อมูลไม่ครบถ้วน', 'กรุณากรอกข้อมูลบริษัทให้ครบถ้วน', 'warning');
+  const btn = $('btnSave'), label = btn.textContent; btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+  try {
+    const r = await api({ action: 'doctorSave', bookingNumber: state.ref, company, receiptType: ind ? 'individual' : 'company', doctors: docs });
+    if (r.success) {
+      if (r.isNew) { setRef(r.ref); setCompany(company, true); }
+      Swal.fire({ icon: 'success', title: 'บันทึกเรียบร้อย', html: `เลขที่ใบจอง/อ้างอิง<br><b style="font-size:1.6em">${esc(r.ref)}</b><br><br>ผู้เข้าร่วม ${r.count} ท่าน รวม ${r.total.toLocaleString()} บาท<br>ระบบส่งอีเมลยืนยันให้แล้ว<br><br>แก้ไขได้จนถึง 29 ม.ค. 2570 และแจ้งชำระเงินได้ที่หน้า “แจ้งหลักฐานการโอนเงิน/เช็ค”` });
+    } else Swal.fire('ข้อผิดพลาด', r.message, 'error');
+  } catch (err) { Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง', 'error'); }
+  btn.disabled = false; btn.textContent = label;
+}
+</script>
+</body>
+</html>
